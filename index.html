@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Petite question 😏</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #FAEEE6;
+        }
+
+        #content {
+            background-color: #FFC0CB;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            padding: 25px;
+            text-align: center;
+        }
+
+        button {
+            font-size: 20px;
+            border-radius: 12px;
+            padding: 15px 25px;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #no {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .heart {
+            position: fixed;
+            top: -50px;
+            width: 50px;
+            height: 50px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 29.6"><path fill="%23FF0000" d="M16 29.6c-1-.6-21-12.6-16-20C5.7 5.6 10.3 4 16 11c5.7-7 10.3-5.4 16-2.6 5 7.4-15 19.6-16 20z"/></svg>');
+            animation: tomber 4s linear infinite;
+        }
+
+        @keyframes tomber {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="content">
+    <h2 id="question">Emma, petite question 🤨<br>Tu veux être ma Valentine ?</h2>
+    <button id="yes">OUI 😇</button>
+    <button id="no">NON 🙃</button>
+</div>
+
+<script>
+let clicsNon = 0;
+
+document.getElementById("no").onclick = function () {
+    clicsNon++;
+    this.style.fontSize = Math.max(6, 20 - clicsNon * 3) + "px";
+    this.style.position = "absolute";
+    this.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    this.style.top = Math.random() * (window.innerHeight - 50) + "px";
+
+    if (clicsNon === 3) this.innerText = "Tu rigoles 😅";
+    if (clicsNon === 6) this.innerText = "Hé hé 😏";
+    if (clicsNon >= 9) this.innerText = "Ok ok 😵";
+};
+
+document.getElementById("yes").onclick = function () {
+    document.getElementById("question").innerText = "Haha 😎 trop fort !";
+    document.getElementById("yes").style.display = "none";
+    document.getElementById("no").style.display = "none";
+
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+};
+</script>
+
+</body>
+</html>
